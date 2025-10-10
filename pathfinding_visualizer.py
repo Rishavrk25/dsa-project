@@ -20,7 +20,6 @@ pygame.display.set_caption("Pathfinding Algorithm Visualizer")
 # Fonts
 FONT = pygame.font.SysFont('Segoe UI', 20, bold=True)
 SMALL_FONT = pygame.font.SysFont('Segoe UI', 16)
-LEGEND_FONT = pygame.font.SysFont('Segoe UI', 15)
 
 # Modern Dark Theme Colors
 COLOR_BG = (28, 28, 28)
@@ -367,6 +366,9 @@ def draw_control_panel(win, buttons):
         for button in button_list:
             button.draw(win)
 
+    
+    
+
 
 def draw(win, grid, buttons, message_box):
     """Main drawing function, called every frame."""
@@ -425,7 +427,7 @@ def main():
 
     # UI State
     current_tool = 'ADD_WALL'
-
+    current_algorithm = 'A*'
     animation_delay = 5 # ms
     message_box = MessageBox()
 
@@ -442,6 +444,7 @@ def main():
             Button(btn_x2, 100, btn_width, btn_height, "Erase"),
         ],
         "algos": [
+            Button(btn_x1, 190, btn_width, btn_height, "A*"),
             Button(btn_x2, 190, btn_width, btn_height, "Dijkstra"),
             Button(btn_x1, 230, btn_width, btn_height, "BFS"),
             Button(btn_x2, 230, btn_width, btn_height, "DFS"),
@@ -461,6 +464,7 @@ def main():
     
     # Set default active buttons
     buttons['tools'][2].is_active = True # Add Wall
+    buttons['algos'][0].is_active = True # A*
     buttons['speed'][0].is_active = True # Fast
 
     while running:
@@ -499,7 +503,7 @@ def main():
                                 if start_node and end_node:
                                     clear_path(grid)
                                     algorithm_running = True
-                                    algo_map = {"Dijkstra": dijkstra, "BFS": bfs, "DFS": dfs}
+                                    algo_map = {"A*": a_star, "Dijkstra": dijkstra, "BFS": bfs, "DFS": dfs}
                                     found = algo_map[current_algorithm](
                                         lambda: draw(WIN, grid, buttons, message_box), grid, start_node, end_node, animation_delay
                                     )
