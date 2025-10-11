@@ -1,5 +1,4 @@
 import pygame
-import math
 from queue import PriorityQueue, Queue
 import random
 
@@ -53,6 +52,8 @@ class Node:
         self.y = row * CELL_SIZE
         self.state = 'EMPTY'
         self.parent = None
+        
+        # only for A* algorithm
         self.g_score = float("inf")
         self.f_score = float("inf")
 
@@ -77,10 +78,11 @@ class Node:
         }
         return color_map.get(self.state, COLOR_BG)
 
+    # Draw the node as a rectangle
     def draw(self, win):
         pygame.draw.rect(win, self.get_color(), (self.x, self.y, CELL_SIZE, CELL_SIZE))
 
-# --- UI Helper Functions ---
+# --- UI Helper Functions --- Used for buttons and UI elements in the control panel
 def draw_rounded_rect_with_shadow(win, rect, color, shadow_color, border_radius, shadow_offset=3):
     shadow_rect = rect.copy()
     shadow_rect.x += shadow_offset
@@ -547,3 +549,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # This block is a standard Python convention that ensures the main() function is only called when the script is executed directly.
